@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>NAMI競馬アプリ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: sans-serif; padding:20px; background:#f4f4f4; }
+    h1 { color:#222; }
+    input, select, button { padding:10px; margin:5px 0; width:100%; }
+    .box { background:white; padding:15px; border-radius:10px; margin-top:15px; }
+    .result { margin-top:10px; font-weight:bold; }
+  </style>
+</head>
+<body>
+
+<h1>🏇 NAMI競馬アプリ</h1>
+
+<div class="box">
+  <label>レース名</label>
+  <input id="race" placeholder="例：東京11R">
+
+  <label>券種</label>
+  <select id="type">
+    <option>馬連</option>
+    <option>ワイド</option>
+    <option>3連複</option>
+    <option>3連単</option>
+  </select>
+
+  <button onclick="generate()">買い目生成</button>
+
+  <div class="result" id="output"></div>
+</div>
+
+<script>
+function generate(){
+  const race = document.getElementById("race").value;
+  const type = document.getElementById("type").value;
+
+  let bets = [];
+  for(let i=1;i<=10;i++){
+    bets.push(Math.floor(Math.random()*18+1));
+  }
+
+  document.getElementById("output").innerHTML =
+    "📍"+race+"<br>" +
+    "券種："+type+"<br>" +
+    "買い目："+bets.join(" - ")+"<br>" +
+    "各100円 ×10点 = 1000円";
+}
+</script>
+
+</body>
+</html>
